@@ -1,13 +1,27 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFrameworks>net8.0;netstandard2.1</TargetFrameworks>
     <Nullable>enable</Nullable>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageId>Nedev.FileConverters.Core</PackageId>
-    <Authors>YourName</Authors>
+    <Authors>Nedev</Authors>
     <Description>Core interfaces and utilities for file converters.</Description>
+    <Version>0.1.0</Version>
+    <Copyright>© 2026 Nedev</Copyright>
+    <PackageOutputPath>bin\Release</PackageOutputPath>
+    <PackageVersion>0.1.0</PackageVersion>
+    <Title>Nedev.FileConverters.Core</Title>
+    <Summary>Core interfaces and utilities for file converters.</Summary>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>false</IncludeSymbols>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="2.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="" />
   </ItemGroup>
 </Project>
