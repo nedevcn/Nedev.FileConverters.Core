@@ -8,7 +8,7 @@ namespace Nedev.FileConverters.Core
     /// <summary>
     /// Simple in‑memory registry for converters keyed by source/target formats.
     /// </summary>
-    public static class ConverterRegistry
+    internal static class ConverterRegistry
     {
         private static readonly ConcurrentDictionary<(string source, string target), IFileConverter> _map
             = new();

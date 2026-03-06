@@ -7,7 +7,7 @@ namespace Nedev.FileConverters
     /// <summary>
     /// Consumer-facing entry for file conversions.
     /// </summary>
-    public class Converter
+    public static class Converter
     {
         /// <summary>
         /// Resolves a converter by source/target format and performs conversion.
@@ -17,7 +17,7 @@ namespace Nedev.FileConverters
         /// <param name="targetFormat">Output format identifier (e.g. "docx").</param>
         /// <returns>Converted output stream.</returns>
         /// <exception cref="InvalidOperationException">Thrown when no converter is registered for the format pair.</exception>
-        public Stream Convert(Stream source, string sourceFormat, string targetFormat)
+        public static Stream Convert(Stream source, string sourceFormat, string targetFormat)
         {
             var impl = ConverterRegistry.Get(sourceFormat, targetFormat)
                 ?? throw new InvalidOperationException($"No converter found for '{sourceFormat}' -> '{targetFormat}'.");

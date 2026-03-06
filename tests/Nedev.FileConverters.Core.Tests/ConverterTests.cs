@@ -18,9 +18,8 @@ namespace Nedev.FileConverters.Core.Tests
             var dummy = new Dummy();
             ConverterRegistry.Register("doc", "docx", dummy);
 
-            var entry = new Converter();
             using var ms = new MemoryStream();
-            var result = entry.Convert(ms, "doc", "docx");
+            var result = Converter.Convert(ms, "doc", "docx");
             Assert.Same(ms, result);
         }
     }

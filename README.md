@@ -6,7 +6,7 @@ This library provides the core interfaces and registration mechanisms for the `N
 
 - `IFileConverter` interface for converting streams from one format to another
 - `Nedev.FileConverters.Converter` as the consumer-facing conversion entry
-- `Nedev.FileConverters.Core.ConverterRegistry` for in-memory lookup of registered converters
+- Automatic discovery of attributed converters through the Core infrastructure
 - `ServiceCollection` extension to register converters in DI containers
 
 ## Getting Started
@@ -35,22 +35,14 @@ public class MyConverter : IFileConverter
 }
 ```
 
-When the registry is first accessed it automatically scans all loaded assemblies,
-instantiates each attributed converter, and caches it. No manual registration is
-required in the common case; the format pair in the attribute is used for lookup.
+When conversion is first requested, the Core infrastructure automatically scans
+loaded assemblies, instantiates each attributed converter, and caches it. In the
+common case no extra registration code is required.
 
-### Manual registration (optional)
+### Using dependency injection (host side)
 
-You can still register converters explicitly if they’re created at runtime or for
-unit tests:
-
-```csharp
-using Nedev.FileConverters.Core;
-
-ConverterRegistry.Register("doc", "docx", new MyConverter());
-```
-
-### Using dependency injection
+This is intended for the application or library that hosts converter implementations.
+Regular consumers should prefer the static `Nedev.FileConverters.Converter` entry shown below.
 
 ```csharp
 using Nedev.FileConverters.Core;
@@ -65,17 +57,7 @@ services.AddFileConverter("doc", "docx", new MyConverter());
 ```csharp
 using Nedev.FileConverters;
 
-var entry = new Converter();
-using var outStream = entry.Convert(inStream, "doc", "docx");
-```
-
-### Retrieving a converter directly (advanced)
-
-```csharp
-using Nedev.FileConverters.Core;
-
-var converter = ConverterRegistry.Get("doc", "docx");
-using var outStream = converter!.Convert(inStream);
+using var outStream = Converter.Convert(inStream, "doc", "docx");
 ```
 
 ## Contributing
