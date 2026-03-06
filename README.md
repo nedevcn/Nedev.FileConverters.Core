@@ -5,8 +5,8 @@ This library provides the core interfaces and registration mechanisms for the `N
 ## Features
 
 - `IFileConverter` interface for converting streams from one format to another
-- `Converter` helper wrapper around implementations
-- `ConverterRegistry` for in-memory lookup of registered converters
+- `Nedev.FileConverters.Converter` as the consumer-facing conversion entry
+- `Nedev.FileConverters.Core.ConverterRegistry` for in-memory lookup of registered converters
 - `ServiceCollection` extension to register converters in DI containers
 
 ## Getting Started
@@ -23,6 +23,8 @@ Create a class that implements `IFileConverter` and adorn it with
 `FileConverterAttribute` to indicate the formats it handles:
 
 ```csharp
+using Nedev.FileConverters.Core;
+
 [FileConverter("doc", "docx")]
 public class MyConverter : IFileConverter
 {
@@ -43,20 +45,37 @@ You can still register converters explicitly if they’re created at runtime or 
 unit tests:
 
 ```csharp
+using Nedev.FileConverters.Core;
+
 ConverterRegistry.Register("doc", "docx", new MyConverter());
 ```
 
 ### Using dependency injection
 
 ```csharp
+using Nedev.FileConverters.Core;
+
 services.AddFileConverter("doc", "docx", new MyConverter());
 ```
 
-### Retrieving a converter
+### Consumer entry (recommended)
+
+`Converter` is the main consumer-facing entry point:
 
 ```csharp
+using Nedev.FileConverters;
+
+var entry = new Converter();
+using var outStream = entry.Convert(inStream, "doc", "docx");
+```
+
+### Retrieving a converter directly (advanced)
+
+```csharp
+using Nedev.FileConverters.Core;
+
 var converter = ConverterRegistry.Get("doc", "docx");
-using var outStream = converter.Convert(inStream);
+using var outStream = converter!.Convert(inStream);
 ```
 
 ## Contributing

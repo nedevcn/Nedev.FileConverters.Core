@@ -2,9 +2,8 @@ using System;
 using System.Collections.Concurrent;
 using System.Linq;
 using System.Reflection;
-using Nedev.FileConverters.Core;
 
-namespace Nedev.FileConverters
+namespace Nedev.FileConverters.Core
 {
     /// <summary>
     /// Simple in‑memory registry for converters keyed by source/target formats.

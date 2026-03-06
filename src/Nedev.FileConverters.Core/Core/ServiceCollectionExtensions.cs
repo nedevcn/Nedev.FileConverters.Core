@@ -1,6 +1,5 @@
 using System;
 using Microsoft.Extensions.DependencyInjection;
-using Nedev.FileConverters;
 
 namespace Nedev.FileConverters.Core
 {

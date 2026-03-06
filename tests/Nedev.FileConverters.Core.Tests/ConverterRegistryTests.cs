@@ -1,5 +1,4 @@
 using System.IO;
-using Nedev.FileConverters;
 using Nedev.FileConverters.Core;
 using Xunit;
 

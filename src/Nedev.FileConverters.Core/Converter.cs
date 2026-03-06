@@ -1,31 +1,28 @@
+using System;
 using System.IO;
+using Nedev.FileConverters.Core;
 
-namespace Nedev.FileConverters.Core
+namespace Nedev.FileConverters
 {
     /// <summary>
-    /// Helper wrapper that invokes an <see cref="IFileConverter" /> implementation.
+    /// Consumer-facing entry for file conversions.
     /// </summary>
     public class Converter
     {
-        private readonly IFileConverter _inner;
-
         /// <summary>
-        /// Creates a new converter facade around the provided implementation.
-        /// </summary>
-        /// <param name="inner">The underlying file converter.</param>
-        public Converter(IFileConverter inner)
-        {
-            _inner = inner;
-        }
-
-        /// <summary>
-        /// Converts the given input stream using the wrapped converter.
+        /// Resolves a converter by source/target format and performs conversion.
         /// </summary>
         /// <param name="source">Source data to convert.</param>
+        /// <param name="sourceFormat">Input format identifier (e.g. "doc").</param>
+        /// <param name="targetFormat">Output format identifier (e.g. "docx").</param>
         /// <returns>Converted output stream.</returns>
-        public Stream Convert(Stream source)
+        /// <exception cref="InvalidOperationException">Thrown when no converter is registered for the format pair.</exception>
+        public Stream Convert(Stream source, string sourceFormat, string targetFormat)
         {
-            return _inner.Convert(source);
+            var impl = ConverterRegistry.Get(sourceFormat, targetFormat)
+                ?? throw new InvalidOperationException($"No converter found for '{sourceFormat}' -> '{targetFormat}'.");
+
+            return impl.Convert(source);
         }
     }
 }
