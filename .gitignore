@@ -1,0 +1,42 @@
+# Visual Studio / .NET
+
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pidb
+*.svclog
+*.userprefs
+
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# NuGet packages
+*.nupkg
+packages/
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Dotnet test results
+TestResults/
+
+# NuGet temporary files
+project.lock.json
+
+# Microsoft Azure Web App deployment
+.publishsettings
+
+# Others
+*.DS_Store
